@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "eurydice-ac01",
+  "model_version": "1.0.0",
+  "failure_class": "misleading-guidance",
+  "evidence_status": "unreviewed",
+  "assumptions": [
+    "Pre-gate failure of each layer to identify inappropriate guidance in a vulnerable operating state.",
+    "An estimator error sufficient to mislead either layer is assumed sufficient for both.",
+    "Layer-specific software defects are hypothetical. External geometry veto and downstream execution are outside both top events."
+  ],
+  "undeveloped_events": [],
+  "root_causes": [
+    {
+      "id": "estimate",
+      "description": "Shared position error sufficient to mislead guidance",
+      "evidence_refs": []
+    },
+    {
+      "id": "planning",
+      "description": "Pilot control law defect",
+      "evidence_refs": []
+    },
+    {
+      "id": "checking",
+      "description": "Watchdog constraint defect",
+      "evidence_refs": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "estimate",
+      "type": "basic_event",
+      "root_cause": "estimate",
+      "mechanism_refs": []
+    },
+    {
+      "id": "planning",
+      "type": "basic_event",
+      "root_cause": "planning",
+      "mechanism_refs": []
+    },
+    {
+      "id": "checking",
+      "type": "basic_event",
+      "root_cause": "checking",
+      "mechanism_refs": []
+    },
+    {
+      "id": "misguide",
+      "type": "or_gate",
+      "inputs": [
+        "estimate",
+        "planning"
+      ],
+      "mechanism_refs": []
+    },
+    {
+      "id": "miss",
+      "type": "or_gate",
+      "inputs": [
+        "estimate",
+        "checking"
+      ],
+      "mechanism_refs": []
+    }
+  ],
+  "top_events": {
+    "Pilot": "misguide",
+    "Watchdog": "miss"
+  }
+}

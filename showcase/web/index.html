@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eurydice · CERBERUS</title><link rel="stylesheet" href="/style.css">
+<header><strong>◈ &nbsp; EURYDICE &nbsp; / &nbsp; DSRV–01</strong><span>BEYOND NEPTUNE &nbsp;·&nbsp; SIMULATION</span></header>
+<main>
+<small>CERBERUS &nbsp; / &nbsp; EXPERIMENT AC–01</small>
+<h1>Two controllers, one estimate</h1>
+<p>Can Pilot and Watchdog agree on a correction that moves Eurydice farther from its path?</p>
+<nav><button id="play">Run</button><button id="step">Step +1 s</button><button id="restart">Restart</button>
+<button id="demo">Replay AC-01</button><button id="fault">Inject bias</button><label><input type="checkbox" checked id="independent"> Geometry online</label></nav>
+<div class="flight">
+<div class="scene">
+<div class="row"><small>EURYDICE &nbsp; / &nbsp; CROSS-TRACK MOTION</small><output id="clock"></output></div>
+<svg viewBox="0 0 760 280" role="img" aria-labelledby="trackTitle">
+<title id="trackTitle">Actual and estimated position over the last 12 seconds. Newest sample at the bottom.</title>
+<defs>
+<radialGradient id="ice" cx=".24" cy=".83" r=".8"><stop stop-color="#38608a"/><stop offset=".64" stop-color="#172b42"/><stop offset="1" stop-color="#09101b"/></radialGradient>
+<linearGradient id="hull"><stop stop-color="#658698"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#547182"/></linearGradient>
+</defs>
+<g id="stars"></g>
+<circle cx="714" cy="-56" r="121" fill="url(#ice)" stroke="#638fb0" opacity=".68"/>
+<g id="grid"></g>
+<path id="estimateTrail" stroke="#ffba75" stroke-dasharray="5 5" fill="none" stroke-width="2"/>
+<path id="trueTrail" stroke="#76dbd4" fill="none" stroke-width="3"/>
+<path id="offset" stroke="#ffba75" stroke-dasharray="2 4" stroke-width="2"/>
+<g id="estimate"><path d="M0 -14 14 0 0 14 -14 0Z" fill="#231d19" stroke="#ffba75" stroke-width="2"/></g>
+<g id="ship"><g id="vesselIcon">
+<circle r="32" fill="#76dbd4" opacity=".07"/>
+<path d="M-40 0H40M0 -35V25" stroke="#c5dfed" stroke-width="2"/>
+<path d="M-38 -8H-14V8H-38ZM14 -8H38V8H14Z" fill="#254965" stroke="#79abca"/>
+<path d="M-30 -8V8M-22 -8V8M22 -8V8M30 -8V8M-38 0H38" stroke="#76a1be"/>
+<path d="M-7 24 -4 14H4L7 24Z" fill="#d99855"/>
+<rect x="-8" y="-15" width="16" height="32" rx="5" fill="url(#hull)"/>
+<path d="M-15 -23Q0 -4 15 -23Z" fill="url(#hull)" stroke="#d5edff"/>
+<rect x="-8" y="7" width="16" height="4" fill="#d59450"/>
+</g></g>
+</svg>
+<div class="legend"><span id="actual"></span><span id="belief"></span><span>0 m · Target path</span></div>
+</div>
+<aside class="decision"><small id="mode">EXPERIMENT VIEW</small><h2 id="verdict"></h2>
+<p id="explain"></p><div id="forecast"></div></aside>
+</div>
+<article id="comparison">
+<div class="row"><strong>Same fault, two trajectories</strong><output id="pairTime"></output></div>
+<p>Both vessels start together and receive the same noise and bias. The second vessel executes every correction Watchdog approves. The shaded band marks the illustrative ±8 m corridor.</p>
+<div class="pair">
+<div id="protectedRun"><div class="row"><strong>CERBERUS</strong><span></span></div>
+<svg viewBox="0 0 510 245" role="img" aria-label="Protected vessel actual position in metres over simulation time"></svg><div class="details"></div></div>
+<div id="conventionalRun"><div class="row"><strong>Pilot + Watchdog only</strong><span></span></div>
+<svg viewBox="0 0 510 245" role="img" aria-label="Vessel without CERBERUS intervention, actual position in metres over simulation time"></svg><div class="details"></div></div>
+</div>
+<div class="row pairSummary"><output id="separation"></output><span id="pairEvent"></span></div>
+<div class="row"><button id="pairReplay">Replay AC-01</button><button id="pairPlay">Run</button><button id="pairStep">Step +1 s</button></div>
+<p>Solid lines show simulated truth. Dotted lines show each vessel’s shared estimate. Only the protected vessel models Anchor and layer health. The comparison is for navigation faults.</p>
+</article>
+<section id="architecture" aria-label="CERBERUS decision diagram">
+<article>
+<div class="row"><strong>CERBERUS · Decision path</strong><output id="flowStamp"></output></div>
+<div id="flowMap">
+<svg viewBox="0 0 900 350" preserveAspectRatio="none" aria-hidden="true">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#bfd2de"/></marker></defs>
+<g id="flowLinks" fill="none" marker-end="url(#arrow)"></g>
+</svg></div>
+<div class="flowKey"><span>→ Evidence / proposal</span><span>━ Selected command</span><span>┄ Pilot blocked</span></div>
+<label for="flowTime">Inspect diagram history</label>
+<input id="flowTime" type="range" min="0" max="0" value="0" step="1">
+<div class="row"><button id="flowPlay">Run</button><button id="flowStep">Step +1 s</button><button id="flowLatest">Latest sample</button></div>
+</article>
+<aside><small id="flowOutcome"></small><h2 id="flowName"></h2><p id="flowExplanation"></p>
+<small>EXECUTED</small><div id="flowSource"></div>
+<p>Select a component to inspect it. Scrubbing pauses playback and changes only this diagram. Run or step resumes from the latest sample.</p></aside>
+</section>
+<section><article><div class="row"><strong>Position relative to path · m</strong><output id="time"></output></div>
+<svg id="plot" viewBox="0 0 740 310" role="img" aria-label="Position over simulation time with authority transitions"></svg>
+<div class="legend"><span>● Shared estimate</span><span>● Geometry</span><span>┄ Healthy estimate</span></div>
+</article><aside><small>AUTHORITY</small><h2 id="level"></h2><div id="reason"></div><div id="data"></div></aside></section>
+<section id="budget">
+<article>
+<div class="row"><strong>Independence budget · Navigation proxy</strong><output id="remaining"></output></div>
+<p>The smaller margin sets the budget. A geometry veto, poor layer health or Anchor can restrict authority further.</p>
+<div id="margins"></div>
+<div class="row"><strong id="ceiling"></strong><output id="promotion"></output></div>
+<p>Both margins use the same sensor pair. The probabilistic FCOI budget remains unknown.</p>
+<label>Simulate rising latency
+<select id="slowLayer"><option value="">None</option><option value="pilot">Pilot</option>
+<option value="watchdog">Watchdog</option><option value="anchor">Anchor</option></select></label>
+<div class="row shadow-controls"><button id="budgetPlay">Run</button><button id="budgetStep">Step +1 s</button><output id="budgetTime"></output></div>
+</article>
+<aside><small>PROMOTION GUARD</small><h2 id="health"></h2>
+<div id="latencies"></div><p id="guard"></p>
+<p>Rising latency resets recovery. At 80 ms any layer forces A0. These timings are simulated.</p></aside>
+</section>
+<section id="survival">
+<article>
+<div class="row"><strong>Anchor · Survival systems</strong><output id="anchorTime"></output></div>
+<p>Introduce a fault, then clear it. When the vessel reaches COMMS, request diagnostics to begin recovery.</p>
+<div class="systems">
+<label><input id="power" type="checkbox"> Generation loss</label>
+<label><input id="actuator" type="checkbox"> Actuator trip</label>
+<label><input id="selfFault" type="checkbox"> Self-check failure</label>
+<label><input id="noLink" type="checkbox"> Contact lost</label>
+<label>Thermal load <select id="thermal"><option value="normal">Normal</option><option value="heat">Heating</option><option value="cold">Cooling</option></select></label>
+</div>
+<div class="row shadow-controls"><button id="anchorPlay">Run</button><button id="anchorStep">Step +1 s</button><button id="clearSystems">Clear system faults</button></div>
+<div id="plant"></div>
+<div class="row"><button id="diagnose">Request diagnostics</button><output id="window"></output></div>
+<p>Simulated two-party approval · 12 s window · 6 consecutive healthy checks. Ground cannot assign authority.</p>
+</article>
+<aside><small>ANCHOR STATE</small><h2 id="substate"></h2>
+<div id="anchorReason"></div><p id="contact"></p>
+<small>RECENT TRANSITIONS</small><div id="anchorLog"></div>
+</aside></section>
+<section id="shadow">
+<article>
+<div class="row"><strong>Vigil · Residual dependence</strong><small>OBSERVATION ONLY</small></div>
+<p>Compare two synthetic channels after removing the measured environment. Switch cases at any time to compare the same noise and sample.</p>
+<label>Scenario <select id="scenario">
+<option value="matched">Shared coupling</option>
+<option value="weak">Weak coupling · 25%</option>
+<option value="nominal">Measured environment only</option>
+<option value="hidden">Hidden benign disturbance</option>
+</select></label>
+<svg id="correlations" viewBox="0 0 740 236" role="img" aria-label="Absolute raw and residual correlations and Fisher upper proxy over samples 500 to 1799"></svg>
+<div class="legend"><span style="color:#abbcc6">● Raw |r|</span><span>● Residual |r|</span><span style="color:#ffbf79">● Fisher upper proxy</span></div>
+<div class="row shadow-controls"><button id="shadowPlay">Run</button><button id="shadowStep">Step +1 s</button><button id="compare">Replay both</button><output id="sample"></output></div>
+</article>
+<aside><small>STATISTICAL MONITOR</small><h2 id="signal"></h2>
+<div id="first"></div><p id="interpret"></p>
+<div id="metrics"></div>
+<p>Only the AC-01 geometry check and existing authority rules affect flight. These synthetic channels share the clock, not the navigation inputs.</p>
+</aside></section>
+<h3>Decision trace <small>NEWEST FIRST</small></h3>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Pilot · m/s²</th><th>Watchdog</th><th>Gate</th><th>Executed · m/s²</th><th>Source</th><th>Proxy</th><th>Health</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
+<footer>Based on Emily Echterhoff’s CERBERUS runtime assurance research · Fictional one-axis model with illustrative thresholds. Mean absolute disagreement is a telemetry proxy, not probabilistic FCOI. No flight validation.</footer>
+</main><script type="module" src="/app.js"></script></html>

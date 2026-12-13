@@ -1,0 +1,36 @@
+{
+  "threshold": 0.4583263915,
+  "runs_per_case": 200,
+  "nominal": {
+    "mean_absolute_raw": 0.35155,
+    "mean_absolute_residual": 0.07313,
+    "early_alarms": 0,
+    "false_alarm_runs": 0
+  },
+  "matched": {
+    "mean_absolute_raw": 0.29656,
+    "mean_absolute_residual": 0.38221,
+    "early_alarms": 0,
+    "detections": 200,
+    "misses": 0,
+    "median_confirmation": 1070.5,
+    "median_delay": 370.5,
+    "before_symptom": 200
+  },
+  "weak": {
+    "mean_absolute_raw": 0.30664,
+    "mean_absolute_residual": 0.09148,
+    "early_alarms": 0,
+    "detections": 13,
+    "misses": 187,
+    "median_confirmation": 1591.0,
+    "median_delay": 891.0,
+    "before_symptom": 0
+  },
+  "hidden": {
+    "mean_absolute_raw": 0.5089,
+    "mean_absolute_residual": 0.38906,
+    "early_alarms": 0,
+    "false_alarm_runs": 200
+  }
+}
