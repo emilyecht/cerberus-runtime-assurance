@@ -1,0 +1,147 @@
+{
+  "separate": {
+    "analysis_kind": "design-time-structural-screening",
+    "assumptions": [
+      "Hypothetical separate estimator roots with no modeled coupling.",
+      "Layer-specific software defects are hypothetical. External geometry veto and downstream execution are outside both top events.",
+      "Pre-gate failure of each layer to identify inappropriate guidance in a vulnerable operating state."
+    ],
+    "evidence_status": "unreviewed",
+    "failure_class": "misleading-guidance",
+    "layers": {
+      "Pilot": {
+        "minimal_cut_sets": [
+          [
+            "estimate"
+          ],
+          [
+            "planning"
+          ]
+        ],
+        "top_event": "misguide",
+        "unconditional_failure": false
+      },
+      "Watchdog": {
+        "minimal_cut_sets": [
+          [
+            "alternate"
+          ],
+          [
+            "checking"
+          ]
+        ],
+        "top_event": "miss",
+        "unconditional_failure": false
+      }
+    },
+    "limits": {
+      "max_candidates": 100000,
+      "max_cut_sets": 1024
+    },
+    "mechanism_refs": {
+      "alternate": [],
+      "checking": [],
+      "estimate": [],
+      "misguide": [],
+      "miss": [],
+      "planning": []
+    },
+    "model_id": "eurydice-ac01-separate",
+    "model_schema_version": "1.0.0",
+    "model_version": "1.0.0",
+    "normalized_model_sha256": "a092c2176864c4286b49351da84cb14da52dc90e725c42cc55eee2cba0bd7509",
+    "pairs": [
+      {
+        "empty_families": [],
+        "exact_structural_fcoi": 0.0,
+        "intersection_count": 0,
+        "layers": [
+          "Pilot",
+          "Watchdog"
+        ],
+        "shared_root_causes": [],
+        "status": "model_relative",
+        "union_count": 4
+      }
+    ],
+    "report_version": "0.1.0",
+    "undeveloped_events": [],
+    "warnings": [
+      "Model-relative design-time screening; zero exact overlap does not establish independence.",
+      "Evidence review status is a model declaration, not independently verified by this tool."
+    ]
+  },
+  "shared": {
+    "analysis_kind": "design-time-structural-screening",
+    "assumptions": [
+      "An estimator error sufficient to mislead either layer is assumed sufficient for both.",
+      "Layer-specific software defects are hypothetical. External geometry veto and downstream execution are outside both top events.",
+      "Pre-gate failure of each layer to identify inappropriate guidance in a vulnerable operating state."
+    ],
+    "evidence_status": "unreviewed",
+    "failure_class": "misleading-guidance",
+    "layers": {
+      "Pilot": {
+        "minimal_cut_sets": [
+          [
+            "estimate"
+          ],
+          [
+            "planning"
+          ]
+        ],
+        "top_event": "misguide",
+        "unconditional_failure": false
+      },
+      "Watchdog": {
+        "minimal_cut_sets": [
+          [
+            "checking"
+          ],
+          [
+            "estimate"
+          ]
+        ],
+        "top_event": "miss",
+        "unconditional_failure": false
+      }
+    },
+    "limits": {
+      "max_candidates": 100000,
+      "max_cut_sets": 1024
+    },
+    "mechanism_refs": {
+      "checking": [],
+      "estimate": [],
+      "misguide": [],
+      "miss": [],
+      "planning": []
+    },
+    "model_id": "eurydice-ac01",
+    "model_schema_version": "1.0.0",
+    "model_version": "1.0.0",
+    "normalized_model_sha256": "7c1f4e9cd95f21183a3db8a31bfdc585cd6ac0304ce509f072a6822ae49d96ef",
+    "pairs": [
+      {
+        "empty_families": [],
+        "exact_structural_fcoi": 0.3333333333333333,
+        "intersection_count": 1,
+        "layers": [
+          "Pilot",
+          "Watchdog"
+        ],
+        "shared_root_causes": [
+          "estimate"
+        ],
+        "status": "model_relative",
+        "union_count": 3
+      }
+    ],
+    "report_version": "0.1.0",
+    "undeveloped_events": [],
+    "warnings": [
+      "Model-relative design-time screening; zero exact overlap does not establish independence.",
+      "Evidence review status is a model declaration, not independently verified by this tool."
+    ]
+  }
+}

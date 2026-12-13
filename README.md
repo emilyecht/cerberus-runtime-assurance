@@ -1,5 +1,7 @@
 # CERBERUS Runtime Assurance
 
+> **Community showcase on this branch** · [Eurydice spacecraft simulation](showcase/README.md) explores shared estimator failure in AC-01. This fictional demonstration is an independent addition to Emily Echterhoff’s research.
+
 ## The Fourth Guarantee: Independence as a Runtime Quantity
 
 > **Intelligence is not safety.**  
